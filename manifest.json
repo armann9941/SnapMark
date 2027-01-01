@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "SnapMark — Screenshot & Annotation Studio",
+  "version": "2.0.0",
+  "description": "Capture webpages, annotate screenshots, and save your work locally.",
+  "permissions": ["activeTab", "tabs", "storage", "downloads", "clipboardWrite", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {"service_worker": "background/service-worker.js"},
+  "action": {
+    "default_title": "Open SnapMark",
+    "default_popup": "popup/popup.html"
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}

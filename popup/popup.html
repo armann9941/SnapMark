@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SnapMark</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <main class="shell">
+    <header><div class="brand"><span class="logo">S</span><div><strong>SnapMark</strong><small>Screenshot studio</small></div></div><span class="version">2.0</span></header>
+    <section class="intro"><span class="eyebrow">CAPTURE THE MOMENT</span><h1>What would you<br>like to capture?</h1><p>Grab a screenshot and make it clear.</p></section>
+    <div class="actions">
+      <button id="visible" class="primary"><span class="symbol">▣</span><span><b>Visible area</b><small>Capture what's on screen</small></span><i>↗</i></button>
+      <button id="full"><span class="symbol">▤</span><span><b>Full page</b><small>Entire-page scrolling capture</small></span><i>⌁</i></button>
+      <button id="select"><span class="symbol">⌗</span><span><b>Select area</b><small>Capture a region of the page</small></span><i>↗</i></button>
+      <div class="capture-options">
+        <label>Delay
+          <select id="delay"><option value="0">Immediate</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="custom">Custom</option></select>
+        </label>
+        <label class="cursor-toggle"><input id="includeCursor" type="checkbox"> Include cursor note</label>
+      </div>
+      <div class="quicklinks"><button id="openLibrary">Library</button><button id="openTutorial">Tutorial</button><button id="openSettings">Settings</button></div>
+    <footer><span class="status-dot"></span> Your screenshots stay on this device <a id="history" href="#">History ↗</a></footer>
+  </main>
+  <script src="popup.js"></script>
+</body></html>

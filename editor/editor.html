@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SnapMark Editor</title><link rel="stylesheet" href="editor.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="../popup/popup.html"><span class="logo">S</span><b>SnapMark</b></a><span id="fileLabel" class="file-label">Untitled screenshot</span><div class="top-actions">
+<button id="undo" title="Undo (Ctrl+Z)">↶</button><button id="redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+<button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button>
+<button id="copy">Copy</button><button id="saveProject" class="quiet">Save</button><button id="download" class="save">Export</button>
+</div></header>
+<aside class="toolbar">
+  <button class="tool active" data-tool="select" title="Select (V)">↖<small>Select</small></button>
+  <button class="tool" data-tool="crop" title="Crop (C)">▧<small>Crop</small></button>
+  <button class="tool" data-tool="pen" title="Pen (P)">✎<small>Pen</small></button>
+  <button class="tool" data-tool="arrow" title="Arrow (A)">↗<small>Arrow</small></button>
+  <button class="tool" data-tool="rect" title="Rectangle">□<small>Rect</small></button>
+  <button class="tool" data-tool="ellipse" title="Ellipse">◯<small>Ellipse</small></button>
+  <button class="tool" data-tool="text" title="Text (T)">T<small>Text</small></button>
+  <button class="tool" data-tool="highlight" title="Highlight">▰<small>Highlight</small></button>
+  <button class="tool" data-tool="blur" title="Blur">▦<small>Blur</small></button>
+  <button class="tool" data-tool="redaction" title="Permanent redaction">█<small>Redact</small></button>
+  <button class="tool" data-tool="marker" title="Numbered marker">1<small>Marker</small></button>
+  <button class="tool" data-tool="callout" title="Callout">●<small>Callout</small></button>
+</aside>
+<aside class="properties"><h3>Properties</h3><label>Color<input id="color" type="color" value="#8b72ff"></label><label>Stroke <input id="size" type="range" min="1" max="24" value="4"></label><label>Opacity <input id="opacity" type="range" min="10" max="100" value="100"></label><label>Font <select id="font"><option>Inter</option><option>Arial</option><option>Georgia</option><option>Courier New</option></select></label><label>Font size <input id="fontSize" type="number" min="10" max="120" value="28"></label>
+<div class="sep"></div><h3>Presentation</h3><label>Background <input id="bgColor" type="color" value="#17181d"></label><label>Padding <input id="padding" type="range" min="0" max="120" value="24"></label><label><input id="rounded" type="checkbox" checked> Rounded corners</label><label>Shadow <input id="shadow" type="range" min="0" max="40" value="18"></label><label>Preset<select id="preset"><option value="none">None</option><option value="desktop">Desktop</option><option value="laptop">Laptop</option><option value="tablet">Tablet</option><option value="phone">Phone</option></select></label>
+<div class="sep"></div><button id="deleteSelected" class="danger">Delete selected</button><button id="bringForward">Bring forward</button><button id="sendBackward">Send backward</button></aside>
+<main class="workspace"><div id="canvasWrap" class="canvas-wrap"><canvas id="canvas"></canvas></div></main>
+<dialog id="exportDialog"><form method="dialog"><h2>Export screenshot</h2><label>Format<select id="exportFormat"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="webp">WebP</option></select></label><label>Quality <input id="exportQuality" type="range" min="10" max="100" value="92"></label><label>Width <input id="exportWidth" type="number" min="1" value=""></label><label>Height <input id="exportHeight" type="number" min="1" value=""></label><label>Filename <input id="exportName" value="snapmark-screenshot"></label><div class="dialog-actions"><button value="cancel">Cancel</button><button id="confirmExport" value="default">Download</button></div></form></dialog>
+<div id="toast" class="toast"></div><script src="editor.js"></script></body></html>

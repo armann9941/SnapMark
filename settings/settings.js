@@ -1,0 +1,6 @@
+async function load(){const {snapmarkSettings={}}=await chrome.storage.sync.get("snapmarkSettings");for(const [id,key]of [["theme","theme"],["format","format"],["quality","quality"],["cursor","cursor"],["autosave","autosave"],["retention","retention"]]){const el=document.getElementById(id);if(el.type==="checkbox")el.checked=snapmarkSettings[key]??el.checked;else el.value=snapmarkSettings[key]??el.value}applyTheme()}
+function applyTheme(){const theme=document.getElementById("theme").value;document.body.classList.toggle("light",theme==="light")}
+document.getElementById("theme").onchange=applyTheme;
+document.getElementById("save").onclick=async()=>{const settings={theme:theme.value,format:format.value,quality:+quality.value,cursor:cursor.checked,autosave:autosave.checked,retention:+retention.value};await chrome.storage.sync.set({snapmarkSettings:settings});document.getElementById("status").textContent="Settings saved.";setTimeout(()=>status.textContent="",1800)};
+document.getElementById("deleteAll").onclick=async()=>{if(!confirm("Delete all SnapMark screenshots and projects from this browser?"))return;await chrome.storage.local.remove(["snapmarkHistory","snapmarkPending","snapmarkAutoSave"]);indexedDB.deleteDatabase("SnapMarkDB");document.getElementById("status").textContent="Local screenshot data deleted."};
+load();
