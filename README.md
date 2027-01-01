@@ -297,7 +297,7 @@ A local-first experience that keeps your screenshots and project data under your
 ---
 
 <p align="center">
-  <img src="assets/screenshots/capture-dashboard.png" width="72" alt="SnapMark logo and interface" />
+  <img src="assets/icons/icon128.png" width="72" alt="SnapMark logo and interface" />
 </p>
 
 <h2 align="center">SnapMark 2.0</h2>
